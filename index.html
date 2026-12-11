@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hearts &amp; Holidays • Merry Christmas &amp; Happy New Year</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Multi-layer drifting red hearts & heart-burst canvas -->
+  <canvas id="hearts-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft background blush glow & decorative faint hearts -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="floating-bg-hearts" id="bg-hearts"></div>
+  </div>
+
+  <!-- Cute red heart garland along top -->
+  <header class="heart-garland" id="heart-garland" aria-hidden="true"></header>
+
+  <!-- Quick controls -->
+  <div class="top-controls">
+    <button id="hearts-toggle" class="pill-btn" type="button" title="Change how many red hearts fall">
+      <span class="btn-icon" aria-hidden="true">❤️</span>
+      <span id="hearts-label">Hearts: Lots</span>
+    </button>
+    <button id="music-toggle" class="pill-btn" type="button" title="Play gentle music box chime">
+      <span class="btn-icon" aria-hidden="true">🔔</span>
+      <span id="music-label">Chime: Off</span>
+    </button>
+  </div>
+
+  <main class="page-shell">
+    <section class="hero-card" aria-label="Holiday Greetings and Countdowns">
+      <!-- Cute kawaii snowman holding a big red heart -->
+      <div class="mascot-wrap" id="mascot-wrap" title="Click me for a shower of red hearts!">
+        <svg class="mascot-svg" viewBox="0 0 150 138" width="134" height="124" role="img" aria-label="Cute smiling snowman holding a red heart">
+          <!-- Soft blush shadow -->
+          <ellipse cx="75" cy="127" rx="40" ry="6" fill="rgba(225, 45, 78, 0.14)" />
+          <!-- Body -->
+          <circle cx="75" cy="96" r="28" fill="#ffffff" stroke="#ffd4de" stroke-width="2" />
+          <!-- Stick arms hugging the heart -->
+          <path d="M48 90 Q36 86 42 78" fill="none" stroke="#a66e54" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="42" cy="77" r="4.5" fill="#e62e50" />
+          <path d="M102 90 Q114 86 108 78" fill="none" stroke="#a66e54" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="108" cy="77" r="4.5" fill="#e62e50" />
+          <!-- Head -->
+          <circle cx="75" cy="56" r="21" fill="#ffffff" stroke="#ffd4de" stroke-width="2" />
+          <!-- Rosy cheeks -->
+          <ellipse cx="63" cy="59" rx="4.2" ry="2.5" fill="#ff8aa1" opacity="0.7" />
+          <ellipse cx="87" cy="59" rx="4.2" ry="2.5" fill="#ff8aa1" opacity="0.7" />
+          <!-- Cute eyes -->
+          <circle cx="68" cy="53" r="2.5" fill="#3a1c26" />
+          <circle cx="82" cy="53" r="2.5" fill="#3a1c26" />
+          <circle cx="68.8" cy="52" r="0.85" fill="#ffffff" />
+          <circle cx="82.8" cy="52" r="0.85" fill="#ffffff" />
+          <!-- Carrot nose -->
+          <path d="M75 55 L85 58 L75 60 Z" fill="#ff884d" />
+          <!-- Happy smile -->
+          <path d="M69 63 Q75 68 81 63" fill="none" stroke="#3a1c26" stroke-width="2.1" stroke-linecap="round" />
+          <!-- Red scarf -->
+          <rect x="56" y="72" width="38" height="8.5" rx="4.2" fill="#e62e50" />
+          <path d="M82 77 L90 95 L81 97 L75 78 Z" fill="#cf2143" />
+          <!-- Santa hat -->
+          <path d="M57 41 Q73 11 97 32 Q90 41 90 41 Z" fill="#e62e50" />
+          <circle cx="99" cy="32" r="5.2" fill="#ffffff" stroke="#ffd4de" stroke-width="1.5" />
+          <rect x="54" y="38" width="42" height="7.5" rx="3.7" fill="#ffffff" stroke="#ffd4de" stroke-width="1.5" />
+          <!-- Big red heart held in front -->
+          <path
+            class="held-heart"
+            d="M75 113 C75 113 55 100 55 88 C55 81.5 60.5 77 66.5 77 C70.5 77 73.5 79.2 75 82 C76.5 79.2 79.5 77 83.5 77 C89.5 77 95 81.5 95 88 C95 100 75 113 75 113 Z"
+            fill="#e62e50"
+          />
+          <path
+            d="M62 84 C63 81.5 65.5 80.5 67.5 81.5"
+            fill="none"
+            stroke="rgba(255,255,255,0.65)"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <p class="season-pill" id="season-pill">❤️ Cozy Holiday Love ❤️</p>
+      <h1 class="greeting-title" id="greeting-title">
+        Merry Christmas &amp; Happy New Year!
+      </h1>
+      <p class="greeting-subtitle" id="greeting-subtitle">
+        Sending lots of red hearts, warm hugs, and sweet holiday cheer as we count down the days together.
+      </p>
+
+      <!-- Dual countdown grid -->
+      <div class="countdown-grid">
+        <!-- Christmas card -->
+        <article class="countdown-card xmas-card" id="xmas-card">
+          <div class="card-header">
+            <span class="card-emoji" aria-hidden="true">🎄</span>
+            <div>
+              <h2 class="card-title">Christmas</h2>
+              <p class="card-date" id="xmas-date-label">Dec 25</p>
+            </div>
+            <span class="mini-heart" aria-hidden="true">❤️</span>
+          </div>
+
+          <div class="days-hero">
+            <span class="days-number" id="xmas-days-only">--</span>
+            <span class="days-text" id="xmas-days-word">days to go!</span>
+          </div>
+
+          <div class="ticker-row" aria-label="Christmas exact countdown">
+            <div class="ticker-box">
+              <span class="ticker-val" id="xmas-days">00</span>
+              <span class="ticker-unit">days</span>
+            </div>
+            <div class="ticker-box">
+              <span class="ticker-val" id="xmas-hours">00</span>
+              <span class="ticker-unit">hrs</span>
+            </div>
+            <div class="ticker-box">
+              <span class="ticker-val" id="xmas-mins">00</span>
+              <span class="ticker-unit">min</span>
+            </div>
+            <div class="ticker-box">
+              <span class="ticker-val" id="xmas-secs">00</span>
+              <span class="ticker-unit">sec</span>
+            </div>
+          </div>
+
+          <p class="card-note" id="xmas-note">Almost time for warm hugs &amp; twinkling trees!</p>
+        </article>
+
+        <!-- New Year card -->
+        <article class="countdown-card ny-card" id="ny-card">
+          <div class="card-header">
+            <span class="card-emoji" aria-hidden="true">🥳</span>
+            <div>
+              <h2 class="card-title">New Year</h2>
+              <p class="card-date" id="ny-date-label">Jan 1</p>
+            </div>
+            <span class="mini-heart" aria-hidden="true">💖</span>
+          </div>
+
+          <div class="days-hero">
+            <span class="days-number" id="ny-days-only">--</span>
+            <span class="days-text" id="ny-days-word">days to go!</span>
+          </div>
+
+          <div class="ticker-row" aria-label="New Year exact countdown">
+            <div class="ticker-box">
+              <span class="ticker-val" id="ny-days">00</span>
+              <span class="ticker-unit">days</span>
+            </div>
+            <div class="ticker-box">
+              <span class="ticker-val" id="ny-hours">00</span>
+              <span class="ticker-unit">hrs</span>
+            </div>
+            <div class="ticker-box">
+              <span class="ticker-val" id="ny-mins">00</span>
+              <span class="ticker-unit">min</span>
+            </div>
+            <div class="ticker-box">
+              <span class="ticker-val" id="ny-secs">00</span>
+              <span class="ticker-unit">sec</span>
+            </div>
+          </div>
+
+          <p class="card-note" id="ny-note">Fresh starts &amp; a whole year of love ahead!</p>
+        </article>
+      </div>
+
+      <!-- Cute wish & heart-burst button -->
+      <div class="wish-bar">
+        <button id="wish-btn" class="wish-btn" type="button">
+          <span>❤️ Send Lots of Love &amp; Wishes</span>
+        </button>
+        <p class="wish-quote" id="wish-quote">
+          “Wishing you a season wrapped in red ribbons, warm cocoa, and endless love!”
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cute white & rose snowy cottage horizon -->
+  <div class="winter-horizon" aria-hidden="true">
+    <svg class="horizon-svg" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <!-- Soft blush hill -->
+      <path d="M0 142 Q340 80 740 134 T1440 116 L1440 220 L0 220 Z" fill="#ffe6ec" />
+      <!-- Cute pine trees -->
+      <g fill="#f7b8c6">
+        <polygon points="115,134 135,84 155,134" />
+        <polygon points="150,138 172,74 194,138" />
+        <polygon points="192,136 208,96 224,136" />
+        <polygon points="1220,128 1244,70 1268,128" />
+        <polygon points="1265,132 1286,82 1307,132" />
+        <polygon points="1310,128 1328,90 1346,128" />
+      </g>
+      <!-- Cozy red-roofed cottage -->
+      <g transform="translate(1040, 88)">
+        <rect x="44" y="-8" width="8" height="20" fill="#e62e50" />
+        <polygon points="0,24 32,0 64,24" fill="#e62e50" />
+        <path d="M-3 24 L32 -2 L67 24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+        <rect x="8" y="24" width="48" height="34" rx="3" fill="#fff9fa" stroke="#ffd2dc" stroke-width="1.5" />
+        <!-- Cozy warm pink-gold windows -->
+        <rect x="16" y="32" width="12" height="12" rx="2" fill="#ff9eb3" />
+        <rect x="36" y="32" width="12" height="12" rx="2" fill="#ff9eb3" />
+        <rect x="27" y="42" width="10" height="16" rx="1.5" fill="#e62e50" />
+      </g>
+      <!-- Foreground white snow drift -->
+      <path d="M0 172 Q360 126 760 166 T1440 152 L1440 220 L0 220 Z" fill="#ffd5df" />
+      <path d="M0 192 Q420 160 880 188 T1440 176 L1440 220 L0 220 Z" fill="#ffffff" opacity="0.85" />
+    </svg>
+    <div class="chimney-hearts">
+      <span>♥</span><span>♥</span><span>♥</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
